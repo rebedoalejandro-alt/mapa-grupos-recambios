@@ -77,7 +77,7 @@ footer{background:var(--bg);border-top:1px solid var(--br);padding:5px 16px;font
 <header>
   <div class="brand"><h1>PLAN DE TRANSFORMACIÓN LOGÍSTICA</h1><div class="sub">De 80 a 500 M€ · Evolución de la red 2026-2030 · Confidencial — uso interno</div></div>
   <div class="controls">
-    <select id="vista" aria-label="Vista"><option value="timeline-2026-12.html" selected>Plan nacional</option><option value="madrid.html">Desarrollo de Madrid</option></select>
+    <select id="vista" aria-label="Vista"><option value="timeline-2026-12.html" selected>Plan nacional</option><option value="madrid-2026-12.html">Desarrollo de Madrid</option></select>
     <div id="qlabel">2S 2026</div>
     <button id="play">▶ Reproducir</button>
     <button class="spd on" data-s="1">×1</button><button class="spd" data-s="2">×2</button><button class="spd" data-s="4">×4</button>
@@ -147,7 +147,7 @@ const actualMk=actual.map(a=>L.marker([a[1],a[2]],{icon:icon(GR,9)}).addTo(map).
 
 /* Nodos futuros */
 const CL={lat:40.27,lon:-3.70,mk:null,lb:null};
-const hubsM=[["Hub Alcalá",40.4913,-3.3960],["Hub Oeste",40.322,-3.865],["Hub Sur",40.3413,-3.6962],["Hub Este",40.423,-3.545],["Hub Norte",40.541,-3.635]];
+const hubsM=[["Hub Alcalá",40.4913,-3.3960],["Hub Oeste",40.396,-3.856],["Hub Villaverde",40.3413,-3.6962],["Hub Este",40.423,-3.545],["Hub Norte",40.541,-3.635]];
 const hubsR=[["Hub regional 1 · Andalucía occ.",37.39,-5.99],["Hub regional 2 · Cataluña",41.39,2.16],["Hub regional 3 · Levante",39.47,-0.38],
 ["Hub regional 4 · Andalucía or.",36.72,-4.42],["Hub regional 5 · Valle del Ebro",41.65,-0.88],["Hub regional 6 · Norte-Cantábrico",43.26,-2.93],
 ["Hub regional 7 · Galicia",42.88,-8.54],["Hub regional 8 · Duero",41.65,-4.72]];
@@ -204,24 +204,25 @@ const EV={
    {t:'La red actual: 18 puntos, 2.644 talleres, entrega media de 56 minutos.',c:''},
    {f:()=>{setCL('busca');}}],
 1:[{f:()=>{showTales('TALES%20T05%20exterior%20SE%20v1.jpg');}},{t:'OK del piloto: el Hub Alcalá se monta en una nave nueva de la calle Tales de Mileto, que compra la PropCo, con el sistema de JD Logistics: 9.280 ubicaciones de cubeta, 14 robots elevadores y 60 AGV.',c:'cl'},
-   {f:()=>{setHub('Hub Alcalá',40.4913,-3.3960,'build');}}],
-2:[{t:'Compra de un recambista de Madrid: 33 M€ de facturación (coste ≈23 M€, al 70 %) y 18 tiendas. Las que tienen un almacén de Reynasa al lado se integran; en 2030 Madrid queda con 17 centros de reparto.',c:'adq'},
-   {t:'Hub Sur aprobado en Villaverde: parcela de 5.259 m² y obra nueva de la PropCo. Es el primero de los hubs nuevos.',c:'cl'},
+   {t:'Se trabaja ya en el Hub Oeste, en la zona de Boadilla.',c:''},
+   {f:()=>{setHub('Hub Alcalá',40.4913,-3.3960,'build');setHub('Hub Oeste',40.396,-3.856,'build');}}],
+2:[{t:'Compra de un recambista de Madrid: 33 M€ de facturación (coste ≈23 M€, al 70 %) y 18 tiendas. Las que tienen un almacén de Reynasa al lado se integran; en 2030 Madrid queda con 17 centros de reparto. Cómo se unifican las dos redes, punto a punto, en la vista «Desarrollo de Madrid».',c:'adq'},
+   {t:'Hub Villaverde aprobado: parcela de 5.259 m² y obra nueva de la PropCo. Es el primero de los hubs nuevos.',c:'cl'},
    {t:'Parcela del CL: negociación en el radio de 30 km.',c:''},
-   {f:()=>{setHub('Hub Sur',40.3413,-3.6962,'build');}}],
+   {f:()=>{setHub('Hub Villaverde',40.3413,-3.6962,'build');}}],
 3:[{t:'Escritura de la parcela del CL. Proyecto y licencia en marcha.',c:'cl'},
    {t:'Primera adquisición fuera de Madrid: Andalucía occidental, 87 M€ de facturación (coste ≈61 M€, al 70 %). Arranca la búsqueda de la nave del Hub regional 1.',c:'adq'},
    {f:()=>{map.flyTo([40.2,-4.6],6.1,{duration:2.5});setHub('Hub regional 1 · Andalucía occ.',37.39,-5.99,'build');}}],
 4:[{f:()=>{showTales('TALES%20T04%20alzado%2019%20niveles%20v1.jpg');}},{t:'Adquisición en Cataluña: 44 M€ (coste ≈31 M€). Compra de la nave del Hub Oeste.',c:'adq'},
-   {f:()=>{setHub('Hub Oeste',40.322,-3.865,'build');setHub('Hub regional 2 · Cataluña',41.39,2.16,'build');}}],
+   {f:()=>{setHub('Hub regional 2 · Cataluña',41.39,2.16,'build');}}],
 5:[{f:()=>{showTales('TALES%20T03%20celula%20desde%20picking%20v1.jpg');}},{t:'HUB ALCALÁ OPERATIVO en la nave de Tales de Mileto — primer nodo de la nueva red. El traslado se hace sin parar el servicio, con el mismo personal y la misma área de reparto.',c:'op'},
    {t:'Licencia de obra del CL concedida. Quince centros de reparto abiertos con el nuevo modelo. Compra del Hub Este.',c:'cl'},
    {f:()=>{setHub('Hub Alcalá',40.4913,-3.3960,'op');actualMk[1].setOpacity(.25);setCL('obra');setHub('Hub Este',40.423,-3.545,'build');}}],
 6:[{f:()=>{showObra();}},{t:'Obra del CL iniciada: 25.000 m² con núcleo automático de 58.438 cubetas.',c:'cl'}],
-7:[{t:'HUB SUR OPERATIVO en Villaverde — el primero de los hubs nuevos, con unos 800 talleres y la red de Madrid integrada. Compra del Hub Norte. Adquisiciones: Levante (41 M€) y Valle del Ebro (23 M€).',c:'op'},
-   {f:()=>{setHub('Hub Sur',40.3413,-3.6962,'op');setHub('Hub Norte',40.541,-3.635,'build');setHub('Hub regional 3 · Levante',39.47,-0.38,'build');setHub('Hub regional 5 · Valle del Ebro',41.65,-0.88,'build');}}],
-8:[{f:()=>{showObra2();}},{t:'HUB OESTE OPERATIVO. Adquisiciones: Andalucía oriental (13 M€) y Castilla-La Mancha (27 M€).',c:'op'},
-   {f:()=>{setHub('Hub Oeste',40.322,-3.865,'op');setHub('Hub regional 4 · Andalucía or.',36.72,-4.42,'build');}}],
+7:[{t:'HUB VILLAVERDE OPERATIVO — el primero de los hubs nuevos, con unos 800 talleres y la red de Madrid integrada. Compra del Hub Norte. Adquisiciones: Levante (41 M€) y Valle del Ebro (23 M€).',c:'op'},
+   {f:()=>{setHub('Hub Villaverde',40.3413,-3.6962,'op');setHub('Hub Norte',40.541,-3.635,'build');setHub('Hub regional 3 · Levante',39.47,-0.38,'build');setHub('Hub regional 5 · Valle del Ebro',41.65,-0.88,'build');}}],
+8:[{f:()=>{showObra2();}},{t:'HUB OESTE OPERATIVO, en la zona de Boadilla. Adquisiciones: Andalucía oriental (13 M€) y Castilla-La Mancha (27 M€).',c:'op'},
+   {f:()=>{setHub('Hub Oeste',40.396,-3.856,'op');setHub('Hub regional 4 · Andalucía or.',36.72,-4.42,'build');}}],
 9:[{t:'HUB REGIONAL 1 OPERATIVO — primer territorio fuera de Madrid integrado, con sus 19 centros de reparto incorporados ya montados, sin inversión.',c:'op'},
    {f:()=>{setHub('Hub regional 1 · Andalucía occ.',37.39,-5.99,'op',true);}}],
 10:[{f:()=>{showHubInt();}},{t:'HUB ESTE y HUB REGIONAL 2 OPERATIVOS. El Este es el de más carga con la red de Madrid integrada (unos 850 talleres). El CL, a mitad de obra.',c:'op'},
